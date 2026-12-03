@@ -43,7 +43,7 @@ p{text-wrap:pretty}
 .bt-nav{min-height:44px;padding:0 1.2rem}
 
 /* hero */
-.hero{overflow-x:clip;min-height:100svh;max-width:var(--larg);margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(2rem,5vw,5rem);padding:7rem clamp(1.2rem,4vw,2.6rem) 4rem}
+.hero{overflow-x:clip;min-height:100svh;max-width:var(--larg);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(2rem,4vw,4rem);padding:7rem clamp(1.2rem,4vw,2.6rem) 4rem}
 .h-texto{text-align:center;display:flex;flex-direction:column;align-items:center}
 .h-chapeu{font-weight:600;font-size:.98rem;color:var(--suave);margin-bottom:1.3rem;opacity:0;animation:sobe .7s var(--ease) .15s forwards}
 .hero h1{width:min(100%,540px)}
@@ -52,17 +52,18 @@ p{text-wrap:pretty}
 .h-texto .bts{opacity:0;animation:sobe .7s var(--ease) .42s forwards}
 @keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-.h-quadro{position:relative;justify-self:center;width:min(430px,100%);isolation:isolate}
+/* manchas sobram no máximo 17% do quadro de cada lado: o quadro ocupa 1/1.5 da coluna e elas nunca saem da tela */
+.h-quadro{position:relative;justify-self:center;width:min(410px,calc(100% / 1.5));isolation:isolate}
 .moldura{position:relative;z-index:2;background:var(--papel);padding:12px;box-shadow:0 22px 50px -22px rgba(52,38,63,.45),0 2px 0 rgba(52,38,63,.06);opacity:0;animation:quadro .9s var(--ease) .1s forwards}
 .moldura img{aspect-ratio:4/5;width:100%;object-fit:cover}
 @keyframes quadro{from{opacity:0;transform:translateY(18px) rotate(-1.2deg)}to{opacity:1;transform:none}}
 
 /* massinha: as manchas das artes dela se moldam atrás do quadro */
 .massa{position:absolute;z-index:1;display:block;transform:scale(.15);opacity:0;will-change:transform,border-radius}
-.m1{width:58%;aspect-ratio:1;background:var(--lima);left:-22%;top:-9%;animation:amassa 1.3s var(--ease) .25s forwards,molda1 5s ease-in-out 1.55s infinite alternate}
-.m2{width:62%;aspect-ratio:1.1;background:var(--lav);right:-24%;bottom:-11%;animation:amassa 1.3s var(--ease) .4s forwards,molda2 5s ease-in-out 1.7s infinite alternate}
-.m3{width:30%;aspect-ratio:1;background:var(--coral);right:-12%;top:6%;animation:amassa 1.2s var(--ease) .55s forwards,molda1 5s ease-in-out 1.75s infinite alternate-reverse}
-.m4{width:26%;aspect-ratio:1;background:var(--amar);left:-10%;bottom:4%;animation:amassa 1.2s var(--ease) .7s forwards,molda2 5s ease-in-out 1.9s infinite alternate-reverse}
+.m1{width:52%;aspect-ratio:1;background:var(--lima);left:-17%;top:-8%;animation:amassa 1.3s var(--ease) .25s forwards,molda1 5s ease-in-out 1.55s infinite alternate}
+.m2{width:54%;aspect-ratio:1.1;background:var(--lav);right:-17%;bottom:-9%;animation:amassa 1.3s var(--ease) .4s forwards,molda2 5s ease-in-out 1.7s infinite alternate}
+.m3{width:27%;aspect-ratio:1;background:var(--coral);right:-11%;top:7%;animation:amassa 1.2s var(--ease) .55s forwards,molda1 5s ease-in-out 1.75s infinite alternate-reverse}
+.m4{width:24%;aspect-ratio:1;background:var(--amar);left:-10%;bottom:6%;animation:amassa 1.2s var(--ease) .7s forwards,molda2 5s ease-in-out 1.9s infinite alternate-reverse}
 @keyframes amassa{
   0%{opacity:1;transform:scale(.15) rotate(-20deg);border-radius:50%}
   45%{transform:scale(1.12,.86) rotate(4deg);border-radius:62% 38% 46% 54%/40% 58% 42% 60%}
@@ -189,16 +190,22 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--cor)}
   .m-cartoes{grid-template-columns:1fr 1fr;max-width:560px}
   .ativ{flex-basis:calc((100% - 1.1rem)/2)}
 }
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding:5.8rem 1.2rem 3.6rem;gap:0}
+  .h-texto{display:contents}
+  .h-chapeu{order:1;text-align:center;margin-bottom:1rem}
+  .hero h1{order:2;width:min(80%,460px);justify-self:center}
+  .h-quadro{order:3;width:min(60%,340px);margin:2.8rem auto 2.6rem}
+  .h-frase{order:4;text-align:center;margin:0 auto 1.8rem}
+  .hero .bts{order:5}
+}
 @media (max-width:760px){
   body{font-size:1rem}
   .marca img{width:42px;height:42px}
-  .hero{grid-template-columns:1fr;min-height:auto;padding:5.6rem 1.2rem 3.4rem;gap:0}
-  .h-texto{display:contents}
-  .h-chapeu{order:1;text-align:center;margin-bottom:1rem;font-size:.92rem}
-  .hero h1{order:2;width:min(86%,360px);justify-self:center}
-  .h-quadro{order:3;width:min(74%,320px);margin:2.4rem auto 2.2rem}
-  .h-frase{order:4;text-align:center;margin:0 auto 1.6rem;font-size:1.03rem}
-  .hero .bts{order:5}
+  .h-chapeu{font-size:.92rem}
+  .hero h1{width:min(86%,360px)}
+  .h-quadro{width:min(64%,300px)}
+  .h-frase{font-size:1.03rem}
   .bts .bt{flex:1 1 100%}
   .moldura{padding:8px}
   .p-grade{grid-template-columns:1fr 1fr;gap:.7rem}
